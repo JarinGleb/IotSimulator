@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
+using IotSimulator.Infrastructure;
 using IotSimulator.Models;
 
 namespace IotSimulator
@@ -11,6 +12,7 @@ namespace IotSimulator
     {
         private static readonly HttpClient _httpClient = new HttpClient();
         private static readonly string _serverUrl = "https://localhost:7225/api/telemetry";
+        private static readonly HttpCommunicationStrategy strategy = new HttpCommunicationStrategy(_serverUrl);
 
         static async Task Main(string[] args)
         {
@@ -56,21 +58,21 @@ namespace IotSimulator
 
                     Console.WriteLine($"[{DateTime.Now:HH:mm:ss}] [{config.DeviceId}] Recorded: {telemetry.Temperature}°C");
 
+                    await strategy.SendTelemetryAsync(telemetry);
+                    //HttpResponseMessage response = await _httpClient.PostAsJsonAsync(_serverUrl, telemetry);
 
-                    HttpResponseMessage response = await _httpClient.PostAsJsonAsync(_serverUrl, telemetry);
-
-                    if (response.IsSuccessStatusCode)
-                    {
-                        Console.ForegroundColor = ConsoleColor.Green;
-                        Console.WriteLine($" -> [{config.DeviceId}] Successfully sent.");
-                        Console.ResetColor();
-                    }
-                    else
-                    {
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine($" -> [{config.DeviceId}] Server error: {response.StatusCode}");
-                        Console.ResetColor();
-                    }
+                    //if (response.IsSuccessStatusCode)
+                    //{
+                    //    Console.ForegroundColor = ConsoleColor.Green;
+                    //    Console.WriteLine($" -> [{config.DeviceId}] Successfully sent.");
+                    //    Console.ResetColor();
+                    //}
+                    //else
+                    //{
+                    //    Console.ForegroundColor = ConsoleColor.Red;
+                    //    Console.WriteLine($" -> [{config.DeviceId}] Server error: {response.StatusCode}");
+                    //    Console.ResetColor();
+                    //}
                 }
                 catch (Exception ex)
                 {
