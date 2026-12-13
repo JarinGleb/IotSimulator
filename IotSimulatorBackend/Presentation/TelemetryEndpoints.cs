@@ -1,4 +1,5 @@
-﻿using IotSimulatorBackend.Application.Services;
+﻿using System.Globalization;
+using IotSimulatorBackend.Application.Services;
 using IotSimulatorBackend.Presentation.Hubs;
 using IotSimulatorBackend.Presentation.Models;
 using Microsoft.AspNetCore.SignalR;
@@ -11,15 +12,15 @@ namespace IotSimulatorBackend.Presentation
         {
             var group = app.MapGroup("/api/telemetry");
 
-            group.MapPost("/", async (TelemetryData telemetry, TelemetryService telemetryService, IHubContext<TelemetryHub> hubContext) =>
+            group.MapPost("/", async (TelemetryData telemetryData, TelemetryService telemetryService, IHubContext<TelemetryHub> hubContext) =>
             {
-                await telemetryService.ProcessTelemetryAsync(telemetry.DeviceId, telemetry.Temperature, telemetry.Timestamp);
+                await telemetryService.ProcessTelemetryAsync(telemetryData);
 
                 await hubContext.Clients.All.SendAsync("ReceiveTelemetry", new
                 {
-                    deviceId = telemetry.DeviceId,
-                    temperature = telemetry.Temperature,
-                    timestamp = telemetry.Timestamp.ToString("HH:mm:ss")
+                    deviceId = telemetryData.DeviceId.ToString(),
+                    temperature = telemetryData.Readings,
+                    timestamp = telemetryData.Timestamp.ToString("HH:mm:ss", CultureInfo.InvariantCulture)
                 });
 
                 return Results.Ok(new { message = "Data received and translating" });

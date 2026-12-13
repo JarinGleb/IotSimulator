@@ -1,20 +1,18 @@
-﻿namespace IotSimulatorBackend.Domain
+﻿using Emulator.Core.Models;
+using IotSimulatorBackend.Presentation.Models;
+
+namespace IotSimulatorBackend.Domain
 {
     public class TelemetryRecord
     {
         public Guid Id { get; set; }
-        public string DeviceId { get; set; } = string.Empty;
-        public double Temperature { get; set; }
-        public DateTime Timestamp { get; set; }
+        public TelemetryData TelemetryData { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
-        public TelemetryRecord(Guid id, string deviceId, double temperature, DateTime timestamp)
+        public TelemetryRecord(Guid id, TelemetryData telemetryData)
         {
-            ArgumentException.ThrowIfNullOrWhiteSpace(deviceId);
             Id = id;
-            DeviceId = deviceId;
-            Temperature = temperature;
-            Timestamp = timestamp;
+            TelemetryData = telemetryData;
             CreatedAt = DateTime.UtcNow;
         }
     }

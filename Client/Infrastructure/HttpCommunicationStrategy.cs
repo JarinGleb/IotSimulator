@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Net.Http.Json;
 using System.Text;
@@ -11,7 +12,7 @@ namespace Emulator.Infrastructure
     {
         private readonly HttpClient _httpClient;
         private readonly string _endpoint;
-        public HttpCommunicationStrategy(HttpClient httpClient, string endpoint = "api/telemetry")
+        public HttpCommunicationStrategy(HttpClient httpClient, string endpoint = "https://localhost:7225/api/telemetry/")
         {
             _httpClient = httpClient;
             _endpoint = endpoint;

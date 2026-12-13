@@ -22,7 +22,8 @@ namespace IotSimulatorBackend.Infrastructure.Persistence
         public async Task<IEnumerable<TelemetryRecord>> GetLatestAsync(int count)
         {
             return await _context.TelemetryRecords
-                .OrderByDescending(r => r.Timestamp)
+                .AsNoTracking()
+                .OrderByDescending(r => r.TelemetryData.Timestamp)
                 .Take(count)
                 .ToListAsync();
         }

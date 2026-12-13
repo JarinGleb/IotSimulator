@@ -2,26 +2,39 @@
 using Emulator.Core.Abstractions;
 using Emulator.Infrastructure;
 using Emulator.Domain;
+using Emulator.Domain.VirtualBoards;
+using Emulator.Domain.VirtualSensors;
 
 
 namespace Emulator
 {
     internal class Program
     {
-        private static readonly HttpCommunicationStrategy strategy = new HttpCommunicationStrategy(new HttpClient());
+        private static readonly HttpCommunicationStrategy Strategy = new HttpCommunicationStrategy(new HttpClient());
 
-        static void Main(string[] args)
+        static async Task Main(string[] args)
         {
             Console.WriteLine("=== DEPLOYMENT OF AN IoT SENSOR NETWORK ===");
 
-            var Boards = new List<IVirtualBoard>
+            var boards = new List<IVirtualBoard>
             {
-                //new VirtualBoard { Id = "esp32-kitchen", IntervalMilliseconds = 2000, MinTemp = 22.0, MaxTemp = 28.0 },
-                //new VirtualBoard { Id = "esp32-bedroom", IntervalMilliseconds = 3000, MinTemp = 19.0, MaxTemp = 22.0 },
-                //new VirtualBoard { Id = "esp32-server-room", IntervalMilliseconds = 5000, MinTemp = 16.0, MaxTemp = 19.0 }
+                new VirtualBoard(Guid.NewGuid(), Strategy)
+                    .AttachSensor(new TemperatureSensor(Guid.NewGuid(), "Temperature Sensor")),
             };
 
-            //Console.WriteLine($"All sensors ({sensorTasks.Count} pcs.) have been successfully initialized and launched.\n");
+            using var cts = new CancellationTokenSource();
+            Console.CancelKeyPress += (sender, e) =>
+            {
+                e.Cancel = true;
+                cts.Cancel();
+            };
+
+            
+            var boardTasks = boards.Select(board => board.StartAsync(cts.Token)).ToList();
+
+            Console.WriteLine($"All Virtual boards ({boards.Count} pcs.) have been successfully initialized and launched.\n");
+            
+            await Task.WhenAll(boardTasks);
 
         }
 

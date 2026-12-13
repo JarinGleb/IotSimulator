@@ -8,11 +8,11 @@ namespace Emulator.Core.Abstractions
 {
     public interface IVirtualBoard
     {
-        string Id { get; }
+        Guid Id { get; }
         bool IsRunning { get; }
         IEnumerable<IVirtualSensor> Sensors { get; }
-        void AttachSensor(IVirtualSensor sensor);
-        void DetachSensor(Guid sensorId);
+        IVirtualBoard  AttachSensor(IVirtualSensor sensor);
+        IVirtualBoard  DetachSensor(Guid sensorId);
 
         void SetCommunicationStrategy(ICommunicationStrategy strategy);
 
