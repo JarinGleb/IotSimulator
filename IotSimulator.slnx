@@ -1,5 +1,4 @@
 <Solution>
   <Project Path="Client/Emulator.csproj" Id="9afed4a1-760a-42f7-998d-e4ed2dcc3eb2" />
-  <Project Path="IotSimulator/IotSimulator.csproj" />
   <Project Path="IotSimulatorBackend/IotSimulatorBackend.csproj" />
 </Solution>
