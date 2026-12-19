@@ -361,3 +361,21 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.litedb
+
+*.sql
+*.dump
+*.bak
+
+appsettings.Development.json
+.env

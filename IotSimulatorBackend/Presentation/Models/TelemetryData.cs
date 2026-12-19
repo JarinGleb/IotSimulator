@@ -1,9 +1,10 @@
-﻿namespace IotSimulatorBackend.Presentation.Models
+﻿using Emulator.Core.Models;
+
+namespace IotSimulatorBackend.Presentation.Models
 {
-    public class TelemetryData
-    {
-        public string DeviceId { get; set; } = string.Empty;
-        public double Temperature { get; set; }
-        public DateTime Timestamp { get; set; }
-    }
+    public record TelemetryData(
+        Guid DeviceId,
+        IReadOnlyList<SensorReading> Readings,
+        DateTime Timestamp
+    );
 }

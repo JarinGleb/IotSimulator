@@ -1,5 +1,6 @@
 ﻿using IotSimulatorBackend.Application.Interfaces;
 using IotSimulatorBackend.Domain;
+using IotSimulatorBackend.Presentation.Models;
 
 namespace IotSimulatorBackend.Application.Services
 {
@@ -12,16 +13,9 @@ namespace IotSimulatorBackend.Application.Services
             _repository = repository;
         }
 
-        public async Task ProcessTelemetryAsync(string deviceId, double temperature, DateTime timestamp)
+        public async Task ProcessTelemetryAsync( TelemetryData telemetryData)
         {
-            if (temperature > 50.0)
-            {
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine($"[ALERT] Temperature rise of {deviceId}: {temperature}°C!");
-                Console.ResetColor();
-            }
-
-            var record = new TelemetryRecord(Guid.NewGuid(), deviceId, temperature, timestamp);
+            var record = new TelemetryRecord(Guid.NewGuid(), telemetryData);
             await _repository.SaveAsync(record);
         }
 
